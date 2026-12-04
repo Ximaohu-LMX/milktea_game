@@ -1,0 +1,35 @@
+[
+  {
+    "gallery_id": "gallery:b3b5b549-1092-423b-8885-16a4288bcd8d",
+    "file": "shop/brick_tile.png",
+    "size": [
+      16,
+      16
+    ],
+    "has_transparency": false,
+    "sha256": "b87c70aac930f858eab78d25e4d0f2dc3fce4102ef6ce5b53717d83f1b29c2a9",
+    "bytes": 650
+  },
+  {
+    "gallery_id": "gallery:8a7e7f9e-3450-552d-9628-15d40362afb7",
+    "file": "shop/brick_wall.png",
+    "size": [
+      64,
+      64
+    ],
+    "has_transparency": false,
+    "sha256": "8cd67fc0c7e9ef86368dfe8ab0bbdf0f3d7afa990223a186c2a76c16091ad98f",
+    "bytes": 7762
+  },
+  {
+    "gallery_id": "gallery:f3ded4df-382e-5b2a-b677-2015ac273696",
+    "file": "shop/wooden_shelf.png",
+    "size": [
+      64,
+      64
+    ],
+    "has_transparency": true,
+    "sha256": "949e155080c853c2c22814c4ce8a4a614a1f6e15b957e66ed6a13995e0d71727",
+    "bytes": 1658
+  }
+]

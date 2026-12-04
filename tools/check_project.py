@@ -59,6 +59,9 @@ def main():
         "trees/tree_base.png": (128, 128), "trees/sapling.png": (128, 128),
         "terrain/grass_soil_tileset.png": (128, 128),
         "backgrounds/plains_background.png": (344, 192),
+        "shop/brick_tile.png": (16, 16),
+        "shop/brick_wall.png": (64, 64),
+        "shop/wooden_shelf.png": (64, 64),
     }
     pngs = list((ROOT / "assets/sprites").rglob("*.png"))
     for path in pngs:

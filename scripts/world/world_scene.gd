@@ -5,6 +5,9 @@ const BACKGROUND = preload("res://assets/sprites/backgrounds/plains_background.p
 const TERRAIN = preload("res://assets/sprites/terrain/grass_soil_tileset.png")
 const TREE = preload("res://assets/sprites/trees/tree_base.png")
 const SAPLING = preload("res://assets/sprites/trees/sapling.png")
+const SHOP_BRICK_WALL = preload("res://assets/sprites/shop/brick_wall.png")
+const SHOP_BRICK_TILE = preload("res://assets/sprites/shop/brick_tile.png")
+const SHOP_SHELF = preload("res://assets/sprites/shop/wooden_shelf.png")
 
 @export_enum("farm", "shop") var location = "farm"
 
@@ -34,6 +37,16 @@ func _draw() -> void:
 	var viewport_size = get_viewport_rect().size
 	var padding = (viewport_size - Vector2(960, 540)) * .5
 	var ground = float(model.config.world.ground_y)
+	if location == "farm":
+		_draw_farm_background(ground, viewport_size, padding)
+		_draw_farm(ground)
+	else:
+		_draw_shop_background(ground, viewport_size, padding)
+		_draw_shop(ground)
+	_draw_target(ground)
+
+
+func _draw_farm_background(ground: float, viewport_size: Vector2, padding: Vector2) -> void:
 	draw_texture_rect(
 		BACKGROUND, Rect2(-padding, Vector2(viewport_size.x, ground + padding.y + 22)), false
 	)
@@ -46,11 +59,41 @@ func _draw() -> void:
 			draw_texture_rect_region(
 				TERRAIN, Rect2(x, y, 48, 32), Rect2(56, 48, 24, 16), Color(.86, .85, .83)
 			)
-	if location == "farm":
-		_draw_farm(ground)
-	else:
-		_draw_shop(ground)
-	_draw_target(ground)
+
+
+func _draw_shop_background(ground: float, viewport_size: Vector2, padding: Vector2) -> void:
+	# A room in elevation: a flat rear wall and a floor cross-section, no depth plane.
+	draw_rect(Rect2(-padding, viewport_size), Color("181b1a"))
+	_tile_texture(SHOP_BRICK_WALL, Rect2(32, 82, 896, ground - 82), 2.0, Color(.82, .85, .88))
+	# Timber framing hides the clipped tile boundaries, without adding perspective.
+	draw_rect(Rect2(20, 68, 920, 14), Color("503728"))
+	draw_rect(Rect2(20, 68, 920, 3), Color("997047"))
+	for x in [20, 928]:
+		draw_rect(Rect2(x, 82, 12, ground - 82), Color("65472e"))
+		draw_rect(Rect2(x, 82, 3, ground - 82), Color("a47545"))
+	_tile_texture(SHOP_BRICK_TILE, Rect2(20, ground + 12, 920, 32), 2.0, Color(.60, .62, .65))
+	# This top edge stays aligned with the shared floor collider and player feet.
+	draw_rect(Rect2(20, ground, 920, 12), Color("69462e"))
+	draw_rect(Rect2(20, ground, 920, 3), Color("c59353"))
+	draw_rect(Rect2(20, ground + 9, 920, 3), Color("392b22"))
+	for x in range(20, 940, 64):
+		draw_rect(Rect2(x, ground + 3, 2, 6), Color("493325"))
+
+
+func _tile_texture(texture: Texture2D, area: Rect2, pixel_scale: float, tint: Color) -> void:
+	var tile_size = texture.get_size() * pixel_scale
+	for row in range(ceili(area.size.y / tile_size.y)):
+		for column in range(ceili(area.size.x / tile_size.x)):
+			var offset = Vector2(column, row) * tile_size
+			var visible_size = Vector2(
+				minf(tile_size.x, area.size.x - offset.x), minf(tile_size.y, area.size.y - offset.y)
+			)
+			draw_texture_rect_region(
+				texture,
+				Rect2(area.position + offset, visible_size),
+				Rect2(Vector2.ZERO, visible_size / pixel_scale),
+				tint
+			)
 
 
 func _draw_farm(ground: float) -> void:
@@ -137,24 +180,30 @@ func _draw_farm(ground: float) -> void:
 
 
 func _draw_shop(ground: float) -> void:
-	# A simple open-air shop makes the existing scenery and fruit icons useful.
-	draw_rect(Rect2(200, 206, 550, 12), Color("58402e"))
-	for x in [212, 738]:
-		draw_rect(Rect2(x, 212, 10, ground - 212), Color("6b4c31"))
-	for i in range(11):
-		draw_rect(
-			Rect2(200 + i * 50, 186, 50, 27), Color("d6a45c") if i % 2 == 0 else Color("eece87")
-		)
 	for crop in model.config.crops:
 		var data: Dictionary = model.crop_data(crop)
 		var x = float(data.shelf_x)
-		draw_rect(Rect2(x - 65, ground - 90, 130, 12), Color("b77e48"))
-		draw_rect(Rect2(x - 61, ground - 78, 9, 78), Color("65442e"))
-		draw_rect(Rect2(x + 52, ground - 78, 9, 78), Color("65442e"))
-		draw_texture_rect(textures[crop].fruit, Rect2(x - 48, ground - 147, 64, 64), false)
-		draw_texture_rect(textures[crop].seed, Rect2(x + 6, ground - 126, 40, 40), false)
-		_text(Vector2(x, ground - 52), data.name + "种子", 18)
-		_text(Vector2(x, ground - 27), "%d 金币" % int(data.seed_price), 16, Color("ffe1a0"))
+		# Original shelf alpha bounds end at y=62; 2x scaling seats the feet on ground.
+		draw_texture_rect(SHOP_SHELF, Rect2(x - 64, ground - 124, 128, 128), false)
+		# Align opaque sprite bottoms to the two boards, not PNG canvas bottoms.
+		var seed_bottom = 13 if crop == "apple" else 14
+		for offset in [-32, 0, 32]:
+			draw_texture_rect(
+				textures[crop].seed,
+				Rect2(x + offset - 16, ground - 110 - seed_bottom * 2, 32, 32),
+				false
+			)
+		var fruit_bottom = 25 if crop == "orange" else 24
+		for offset in [-24, 24]:
+			draw_texture_rect(
+				textures[crop].fruit,
+				Rect2(x + offset - 32, ground - 28 - fruit_bottom * 2, 64, 64),
+				false
+			)
+		draw_rect(Rect2(x - 66, ground - 194, 132, 48), Color("3d3025"))
+		draw_rect(Rect2(x - 66, ground - 194, 132, 48), Color("947349"), false, 2)
+		_text(Vector2(x, ground - 174), data.name + "种子", 18)
+		_text(Vector2(x, ground - 154), "%d 金币" % int(data.seed_price), 16, Color("ffe1a0"))
 	var sell_x = float(model.config.world.sell_x)
 	draw_rect(Rect2(sell_x - 29, ground - 47, 58, 47), Color("9f703f"))
 	for y in range(3):
