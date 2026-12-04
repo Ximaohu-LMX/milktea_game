@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/player.gd" id="1_player"]
+
+[sub_resource type="RectangleShape2D" id="Shape_player"]
+size = Vector2(32, 46)
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_player")
+
+[node name="Body" type="CollisionShape2D" parent="."]
+position = Vector2(0, -23)
+shape = SubResource("Shape_player")

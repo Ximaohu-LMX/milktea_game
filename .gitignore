@@ -1,0 +1,16 @@
+# Godot regenerates imported resources, editor layouts and shader caches.
+.godot/
+/build/
+/exports/
+export_credentials.cfg
+*.tmp
+__pycache__/
+.DS_Store
+
+# Local credentials and editor connections are machine-specific.
+.env
+.env.*
+.vscode/mcp.json
+.codex/
+.agents/
+.aws/

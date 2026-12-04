@@ -1,0 +1,20 @@
+[
+  {
+    "gallery_id": "gallery:96244cde-42d4-5e11-85b8-b2b1a4c11949",
+    "file": "character/walk_spritesheet.png",
+    "size": [
+      96,
+      96
+    ],
+    "has_transparency": true,
+    "sha256": "f8ca35e2f33ee4d43a2f9fcbb265bf84c54ba77738f1307439beb51eb733e3f9",
+    "bytes": 1752,
+    "frame_count": 9,
+    "grid_columns": 3,
+    "grid_rows": 3,
+    "frame_size": [
+      32,
+      32
+    ]
+  }
+]

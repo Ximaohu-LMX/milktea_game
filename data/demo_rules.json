@@ -1,0 +1,17 @@
+{
+  "viewport": [960, 540],
+  "world": {"ground_y": 394, "grid_x": 96, "cell_width": 24, "cells": 32, "initial_unlocked": 24, "expansion_cells": 8, "expansion_price": 90, "walk_min": 42, "walk_max": 922, "walk_speed": 155, "interaction_range": 68, "pollination_radius_cells": 9, "farm_exit_x": 918, "shop_exit_x": 78, "sell_x": 824},
+  "economy": {"starting_money": 100, "max_purchase": 20, "clearing_slots": 2, "mutation_chance": 0.08},
+  "environment": {"sun": 2, "fertility": 3, "temperature_gap": 0, "dry": 0, "wet": 0, "wind": 0, "cold": 0, "heat": 0},
+  "traits": {"acid": "酸", "sweet": "甜", "bitter": "苦", "aroma": "香气", "fruiting": "结果能力", "size": "果实大小", "drought": "抗旱", "flood": "耐涝", "wind": "抗风", "cold": "耐寒", "heat": "耐热"},
+  "crops": {
+    "apple": {"name": "苹果", "strain": "晴日红", "cells": 4, "sapling_time": 1.0, "flower_time": 0.5, "fruit_time": 0.5, "seed_price": 20, "fruit_price": 6, "shelf_x": 294, "starter_count": 2, "genes": {"acid": [1,2], "sweet": [3,4], "bitter": [0,0], "aroma": [2,3], "fruiting": [2,3], "size": [2,3], "drought": [1,2], "flood": [1,1], "wind": [2,2], "cold": [2,3], "heat": [1,1]}, "seed_texture": "res://assets/sprites/seeds/seed_01.png", "fruit_texture": "res://assets/sprites/fruits/fruit_red.png", "flower_texture": "res://assets/sprites/flowers/flower_cream.png"},
+    "peach": {"name": "桃子", "strain": "粉霞", "cells": 4, "sapling_time": 1.0, "flower_time": 1.0, "fruit_time": 1.0, "seed_price": 28, "fruit_price": 9, "shelf_x": 478, "starter_count": 1, "genes": {"acid": [1,1], "sweet": [3,3], "bitter": [0,1], "aroma": [3,4], "fruiting": [2,2], "size": [3,3], "drought": [2,2], "flood": [1,1], "wind": [1,2], "cold": [2,2], "heat": [2,2]}, "seed_texture": "res://assets/sprites/seeds/seed_02.png", "fruit_texture": "res://assets/sprites/fruits/fruit_pink.png", "flower_texture": "res://assets/sprites/flowers/flower_pink.png"},
+    "orange": {"name": "柑橘", "strain": "金露", "cells": 4, "sapling_time": 1.0, "flower_time": 1.0, "fruit_time": 1.0, "seed_price": 24, "fruit_price": 8, "shelf_x": 662, "starter_count": 1, "genes": {"acid": [3,3], "sweet": [2,3], "bitter": [0,1], "aroma": [3,3], "fruiting": [3,3], "size": [2,2], "drought": [2,3], "flood": [1,2], "wind": [2,2], "cold": [1,1], "heat": [3,3]}, "seed_texture": "res://assets/sprites/seeds/seed_03.png", "fruit_texture": "res://assets/sprites/fruits/fruit_orange.png", "flower_texture": "res://assets/sprites/flowers/flower_magenta.png"}
+  },
+  "obstacles": [
+    {"id": "weed_1", "kind": "weed", "name": "杂草", "start": 8, "cells": 2, "remaining": 1, "working": false},
+    {"id": "rock_1", "kind": "rock", "name": "石块", "start": 15, "cells": 3, "remaining": 2, "working": false},
+    {"id": "rock_2", "kind": "rock", "name": "石块", "start": 26, "cells": 2, "remaining": 2, "working": false}
+  ]
+}
